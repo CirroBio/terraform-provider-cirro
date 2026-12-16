@@ -61,6 +61,7 @@ type ProjectSettings struct {
 	MaxFPGAVCPU                  int      `json:"maxFPGAVCPU,omitempty"`
 	MaxGPUVCPU                   int      `json:"maxGPUVCPU,omitempty"`
 	EnableDragen                 bool     `json:"enableDragen,omitempty"`
+	EnablePipelineBedrock        bool     `json:"enablePipelineBedrock,omitempty"`
 	DragenAmi                    string   `json:"dragenAmi,omitempty"`
 	MaxWorkspacesVCPU            int      `json:"maxWorkspacesVCPU,omitempty"`
 	MaxWorkspacesGPUVCPU         int      `json:"maxWorkspacesGPUVCPU,omitempty"`
@@ -186,7 +187,7 @@ type BillingAccountRequest struct {
 	Contacts            []Contact `json:"contacts"`
 	CustomerType        string    `json:"customerType"`
 	BillingMethod       string    `json:"billingMethod"`
-	PrimaryBudgetNumber string    `json:"primaryBudgetNumber"`
+	PrimaryBudgetNumber string    `json:"primaryBudgetNumber,omitempty"`
 	Owner               string    `json:"owner"`
 	SharedWith          []string  `json:"sharedWith"`
 }

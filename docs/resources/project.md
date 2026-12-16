@@ -225,6 +225,7 @@ Optional:
 - `enable_backup` (Boolean) Enable backup for the project.
 - `enable_custom_workspace_roles` (Boolean) Whether custom workspace roles are enabled (BYOA projects only).
 - `enable_dragen` (Boolean) Whether DRAGEN acceleration is enabled.
+- `enable_pipeline_bedrock` (Boolean) Whether pipelines are allowed to invoke Amazon Bedrock models.
 - `enable_sftp` (Boolean) Enable SFTP access for the project.
 - `is_ai_enabled` (Boolean) Whether AI features are enabled.
 - `is_discoverable` (Boolean) Whether the project is discoverable by other users.

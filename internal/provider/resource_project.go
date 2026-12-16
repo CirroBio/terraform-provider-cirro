@@ -83,6 +83,7 @@ type ProjectSettingsModel struct {
 	MaxFPGAVCPU                  types.Int64  `tfsdk:"max_fpga_vcpu"`
 	MaxGPUVCPU                   types.Int64  `tfsdk:"max_gpu_vcpu"`
 	EnableDragen                 types.Bool   `tfsdk:"enable_dragen"`
+	EnablePipelineBedrock        types.Bool   `tfsdk:"enable_pipeline_bedrock"`
 	DragenAmi                    types.String `tfsdk:"dragen_ami"`
 	MaxWorkspacesVCPU            types.Int64  `tfsdk:"max_workspaces_vcpu"`
 	MaxWorkspacesGPUVCPU         types.Int64  `tfsdk:"max_workspaces_gpu_vcpu"`
@@ -130,6 +131,7 @@ var settingsAttrTypes = map[string]attr.Type{
 	"max_fpga_vcpu":                   types.Int64Type,
 	"max_gpu_vcpu":                    types.Int64Type,
 	"enable_dragen":                   types.BoolType,
+	"enable_pipeline_bedrock":         types.BoolType,
 	"dragen_ami":                      types.StringType,
 	"max_workspaces_vcpu":             types.Int64Type,
 	"max_workspaces_gpu_vcpu":         types.Int64Type,
@@ -340,6 +342,12 @@ func (r *ProjectResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 						Computed:    true,
 						Default:     booldefault.StaticBool(false),
 						Description: "Whether DRAGEN acceleration is enabled.",
+					},
+					"enable_pipeline_bedrock": schema.BoolAttribute{
+						Optional:    true,
+						Computed:    true,
+						Default:     booldefault.StaticBool(false),
+						Description: "Whether pipelines are allowed to invoke Amazon Bedrock models.",
 					},
 					"dragen_ami": schema.StringAttribute{
 						Optional:    true,
@@ -707,6 +715,7 @@ func planToProjectInput(ctx context.Context, plan ProjectResourceModel) (cirrocl
 		MaxFPGAVCPU:                  int(sm.MaxFPGAVCPU.ValueInt64()),
 		MaxGPUVCPU:                   int(sm.MaxGPUVCPU.ValueInt64()),
 		EnableDragen:                 sm.EnableDragen.ValueBool(),
+		EnablePipelineBedrock:        sm.EnablePipelineBedrock.ValueBool(),
 		DragenAmi:                    sm.DragenAmi.ValueString(),
 		MaxWorkspacesVCPU:            int(sm.MaxWorkspacesVCPU.ValueInt64()),
 		MaxWorkspacesGPUVCPU:         int(sm.MaxWorkspacesGPUVCPU.ValueInt64()),
@@ -804,6 +813,7 @@ func projectDetailToState(ctx context.Context, p *cirroclient.ProjectDetail, m *
 		"max_fpga_vcpu":                   types.Int64Value(int64(p.Settings.MaxFPGAVCPU)),
 		"max_gpu_vcpu":                    types.Int64Value(int64(p.Settings.MaxGPUVCPU)),
 		"enable_dragen":                   types.BoolValue(p.Settings.EnableDragen),
+		"enable_pipeline_bedrock":         types.BoolValue(p.Settings.EnablePipelineBedrock),
 		"dragen_ami":                      nullableString(p.Settings.DragenAmi),
 		"max_workspaces_vcpu":             types.Int64Value(int64(p.Settings.MaxWorkspacesVCPU)),
 		"max_workspaces_gpu_vcpu":         types.Int64Value(int64(p.Settings.MaxWorkspacesGPUVCPU)),

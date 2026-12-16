@@ -50,8 +50,8 @@ Manages a billing account. Billing accounts are referenced by projects to track 
 |---|---|---|---|
 | `name` | string | yes | Billing account name |
 | `customer_type` | string | yes | `INTERNAL`, `CONSORTIUM`, or `EXTERNAL` |
-| `billing_method` | string | yes | `BUDGET_NUMBER`, `PURCHASE_ORDER`, or `CREDIT` |
-| `primary_budget_number` | string | yes | Budget number or reference code |
+| `billing_method` | string | yes | `BUDGET_NUMBER`, `PURCHASE_ORDER`, `CREDIT`, or `NONE` |
+| `primary_budget_number` | string | no | Budget number or reference code |
 | `owner` | string | yes | Username of the account owner |
 | `shared_with` | list(string) | yes | Usernames the account is shared with |
 | `contacts` | list(object) | yes | At least one contact with `name`, `organization`, `email`, `phone` |
@@ -99,6 +99,7 @@ Computed attributes: `id`, `status`, `status_message`, `organization`, `created_
 | `max_gpu_vcpu` | number | `0` | Maximum GPU vCPU quota |
 | `enable_dragen` | bool | `false` | Enable DRAGEN compute environment |
 | `dragen_ami` | string | — | AMI for DRAGEN instances |
+| `enable_pipeline_bedrock` | bool | `false` | Allow pipelines to invoke Amazon Bedrock models |
 | `max_workspaces_vcpu` | number | `0` | Maximum vCPU quota for workspaces |
 | `max_workspaces_gpu_vcpu` | number | `0` | Maximum GPU vCPU quota for workspaces |
 | `max_workspaces_per_user` | number | `0` | Maximum concurrent workspaces per user |
@@ -240,7 +241,7 @@ Manages a custom Cirro process (pipeline or ingest data type). Processes define 
 | `version` | string | yes | Branch, tag, or commit hash |
 | `repository_type` | string | yes | `NONE`, `AWS`, `GITHUB_PUBLIC`, or `GITHUB_PRIVATE` |
 | `entry_point` | string | yes | Main script to execute (e.g. `main.nf`) |
-| `executor_version` | string | no | Version of the executor runtime |
+| `executor_version` | string | no | Nextflow version used to run the pipeline; pipelines that support AWS HealthOmics must use one of its supported versions |
 
 **`custom_settings` sub-arguments**
 

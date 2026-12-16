@@ -37,13 +37,16 @@ resource "cirro_billing_account" "example" {
 
 ### Required
 
-- `billing_method` (String) Billing method: BUDGET_NUMBER, PURCHASE_ORDER, or CREDIT.
+- `billing_method` (String) Billing method: BUDGET_NUMBER, PURCHASE_ORDER, CREDIT, or NONE.
 - `contacts` (Attributes List) Billing contacts (at least one required). (see [below for nested schema](#nestedatt--contacts))
 - `customer_type` (String) Customer type: INTERNAL, CONSORTIUM, or EXTERNAL.
 - `name` (String) Billing account name.
 - `owner` (String) Username of the billing account owner.
-- `primary_budget_number` (String) Primary budget number or reference code.
 - `shared_with` (List of String) Usernames the billing account is shared with.
+
+### Optional
+
+- `primary_budget_number` (String) Primary budget number or reference code.
 
 ### Read-Only
 
