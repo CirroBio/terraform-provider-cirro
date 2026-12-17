@@ -67,6 +67,7 @@ Read-Only:
 - `enable_backup` (Boolean)
 - `enable_custom_workspace_roles` (Boolean)
 - `enable_dragen` (Boolean)
+- `enable_pipeline_bedrock` (Boolean)
 - `enable_sftp` (Boolean)
 - `has_pipelines_enabled` (Boolean)
 - `has_shared_filesystems_enabled` (Boolean)

@@ -249,7 +249,7 @@ func (r *ProcessResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 						Optional:    true,
 						Computed:    true,
 						Default:     stringdefault.StaticString(""),
-						Description: "Version of the executor.",
+						Description: "Nextflow version used to run the pipeline (e.g. 26.04.0). Pipelines that support AWS HealthOmics must use one of its supported versions.",
 					},
 				},
 			},

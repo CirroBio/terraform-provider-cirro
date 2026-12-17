@@ -82,6 +82,7 @@ func (d *ProjectDataSource) Schema(_ context.Context, _ datasource.SchemaRequest
 					"max_fpga_vcpu":                   schema.Int64Attribute{Computed: true},
 					"max_gpu_vcpu":                    schema.Int64Attribute{Computed: true},
 					"enable_dragen":                   schema.BoolAttribute{Computed: true},
+					"enable_pipeline_bedrock":         schema.BoolAttribute{Computed: true},
 					"dragen_ami":                      schema.StringAttribute{Computed: true},
 					"max_workspaces_vcpu":             schema.Int64Attribute{Computed: true},
 					"max_workspaces_gpu_vcpu":         schema.Int64Attribute{Computed: true},

@@ -149,4 +149,4 @@ Required:
 
 Optional:
 
-- `executor_version` (String) Version of the executor.
+- `executor_version` (String) Nextflow version used to run the pipeline (e.g. 26.04.0). Pipelines that support AWS HealthOmics must use one of its supported versions.

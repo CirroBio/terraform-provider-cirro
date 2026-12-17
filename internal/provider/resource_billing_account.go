@@ -70,10 +70,10 @@ func (r *BillingAccountResource) Schema(_ context.Context, _ resource.SchemaRequ
 			},
 			"billing_method": schema.StringAttribute{
 				Required:    true,
-				Description: "Billing method: BUDGET_NUMBER, PURCHASE_ORDER, or CREDIT.",
+				Description: "Billing method: BUDGET_NUMBER, PURCHASE_ORDER, CREDIT, or NONE.",
 			},
 			"primary_budget_number": schema.StringAttribute{
-				Required:    true,
+				Optional:    true,
 				Description: "Primary budget number or reference code.",
 			},
 			"owner": schema.StringAttribute{
@@ -253,7 +253,13 @@ func billingAccountToState(ctx context.Context, a *cirroclient.BillingAccount, m
 	m.Organization = types.StringValue(a.Organization)
 	m.CustomerType = types.StringValue(a.CustomerType)
 	m.BillingMethod = types.StringValue(a.BillingMethod)
-	m.PrimaryBudgetNumber = types.StringValue(a.PrimaryBudgetNumber)
+	// A null budget number decodes to "", so unset and empty look the same here:
+	// keep a configured "" as is and otherwise store null.
+	if a.PrimaryBudgetNumber != "" {
+		m.PrimaryBudgetNumber = types.StringValue(a.PrimaryBudgetNumber)
+	} else if m.PrimaryBudgetNumber.ValueString() != "" || m.PrimaryBudgetNumber.IsUnknown() {
+		m.PrimaryBudgetNumber = types.StringNull()
+	}
 	m.Owner = types.StringValue(a.Owner)
 	m.IsArchived = types.BoolValue(a.IsArchived)
 
